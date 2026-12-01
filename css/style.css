@@ -1,4 +1,3 @@
-
 /* ESTILOS GENERALES */
 body {
     margin: 0;
@@ -46,11 +45,6 @@ header {
     color: orange;
 }
 
-.hero img {
-    width: 45%;
-    margin: 10px;
-}
-
 /* SECCIONES */
 .seccions {
     padding: 30px;
@@ -63,14 +57,58 @@ header {
     text-align: center;
 }
 
-/* GALERIA  */
-.galeria {
-    text-align: center;
+/* IMATGES DE LES SECCIONS */
+.seccions article > img {
+    width: 31%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin: 10px 1%;
+    border-radius: 8px;
+    vertical-align: top;
 }
 
-.galeria img {
-    width: 30%;
-    margin: 10px;
+/* Quan una secció només té una imatge, es veu més gran i centrada */
+.seccions article > img:only-of-type {
+    display: block;
+    width: 70%;
+    aspect-ratio: 16 / 9;
+    margin: 25px auto 10px;
+}
+
+/* CARRUSEL (PORTADA I GALERIA) */
+.carrusel {
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.carrusel-pista {
+    display: flex;
+    width: max-content;
+    animation: passar linear infinite;
+}
+
+.carrusel-pista:hover {
+    animation-play-state: paused;
+}
+
+.carrusel img {
+    width: 350px;
+    height: 220px;
+    object-fit: cover;
+    margin: 0 15px 0 0;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+/* Les imatges de la portada una mica més grans */
+.hero .carrusel img {
+    width: 450px;
+    height: 280px;
+}
+
+@keyframes passar {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
 }
 
 /* TABLAS */
@@ -118,6 +156,35 @@ input, textarea {
 textarea {
     height: 120px;
     resize: vertical;
+}
+
+/* FORMULARI: VALIDACIÓ */
+.error-missatge {
+    display: block;
+    color: #ff5252;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.camp-error {
+    border: 2px solid #ff5252;
+}
+
+.camp-ok {
+    border: 2px solid #4caf50;
+}
+
+.form-resultat {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.form-resultat-ok {
+    color: #4caf50;
+}
+
+.form-resultat-error {
+    color: #ff5252;
 }
 
 /* BOTONES */
@@ -176,17 +243,26 @@ footer a:hover {
         padding: 20px;
     }
 
-    .hero img {
-        width: 100%;
+    .carrusel img {
+        width: 220px;
+        height: 150px;
     }
 
-    .galeria img {
-        width: 100%;
+    .hero .carrusel img {
+        width: 260px;
+        height: 170px;
     }
 
     .seccions {
         padding: 15px;
         margin: 10px;
+    }
+
+    .seccions article > img,
+    .seccions article > img:only-of-type {
+        display: block;
+        width: 100%;
+        margin: 15px 0;
     }
 
     input, textarea {
